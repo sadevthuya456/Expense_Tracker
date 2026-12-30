@@ -159,14 +159,18 @@ def profile(request):
 
 def profile_edit(request,id):
     if request.session.has_key('is_logged'):
+        if request.session.get("user_id") != id:
+            messages.error(request, "You are not allowed to view this profile.")
+            return redirect("/profile")
         add = User.objects.get(id=id)
-        # user_id = request.session["user_id"]
-        # user1 = User.objects.get(id=user_id)
         return render(request,'home/profile_edit.html',{'add':add})
     return redirect("/home")
 
 def profile_update(request, id):
     if request.session.has_key('is_logged'):
+        if request.session.get("user_id") != id:
+            messages.error(request, "You are not allowed to update this profile.")
+            return redirect("/profile")
         if request.method == "POST":
             user = User.objects.get(id=id)
             user.first_name = request.POST.get("fname", "")
@@ -297,16 +301,20 @@ def handlelogin(request):
     return HttpResponse('404 - Not Found')  
 
 def handleLogout(request):
-        del request.session['is_logged']
-        del request.session["user_id"] 
-        logout(request)
-        messages.success(request, " Successfully logged out")
-        return redirect('home')
+    request.session.pop('is_logged', None)
+    request.session.pop('user_id', None)
+    logout(request)
+    messages.success(request, "Successfully logged out")
+    return redirect('home')
 
 def addmoney_update(request,id):
     if request.session.has_key('is_logged'):
+        try:
+            add = Addmoney_info.objects.get(id=id, user_id=request.session.get("user_id"))
+        except Addmoney_info.DoesNotExist:
+            messages.error(request, "You are not allowed to edit this transaction.")
+            return redirect("/index")
         if request.method == "POST":
-            add = Addmoney_info.objects.get(id=id)
             add.add_money = request.POST["add_money"]
             try:
                 quantity = abs(float(request.POST["quantity"]))
@@ -366,9 +374,11 @@ def addmoney_submission(request):
 
 def expense_edit(request,id):
     if request.session.has_key('is_logged'):
-        addmoney_info = Addmoney_info.objects.get(id=id)
-        user_id = request.session["user_id"]
-        user1 = User.objects.get(id=user_id)
+        try:
+            addmoney_info = Addmoney_info.objects.get(id=id, user_id=request.session.get("user_id"))
+        except Addmoney_info.DoesNotExist:
+            messages.error(request, "You are not allowed to view this transaction.")
+            return redirect("/index")
         return render(request,'home/expense_edit.html',{
             'addmoney_info': addmoney_info,
             'category_map': CATEGORY_MAP,
@@ -378,7 +388,11 @@ def expense_edit(request,id):
 
 def expense_delete(request,id):
     if request.session.has_key('is_logged'):
-        addmoney_info = Addmoney_info.objects.get(id=id)
+        try:
+            addmoney_info = Addmoney_info.objects.get(id=id, user_id=request.session.get("user_id"))
+        except Addmoney_info.DoesNotExist:
+            messages.error(request, "You are not allowed to delete this transaction.")
+            return redirect("/index")
         addmoney_info.delete()
         messages.success(request, "Transaction deleted successfully!")
         return redirect("/index")

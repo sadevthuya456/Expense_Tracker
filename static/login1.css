@@ -1,37 +1,24 @@
 body, html {
     height: 100%;
-      font-family: 'Big Shoulders Stencil Text', cursive;color: white;
-  
-  }
-  
-  * {
+    margin: 0;
+    font-family: 'Big Shoulders Stencil Text', cursive;
+    color: white;
+}
+
+* {
     box-sizing: border-box;
-  }
-  
-  .bg-image {
-    /* The image used */
+}
+
+.bg-image {
     background-image: url("../static/img/burningm.jpg");
-   
-    /* Add the blur effect */
-    filter: blur(0px);
-    -webkit-filter: blur(0px);
-  
-    /* Full height */
     height: 100%;
-  
-    /* Center and scale the image nicely */
-    background-position: center;    
+    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-  }
-  
-  /* Position text in the middle of the page/image */
-  .bg-text {
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
-    color: white;
-    font-weight: bold;
-    border: 3px solid #f1f1f1;
+}
+
+/* Login card */
+.bg-text {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -39,39 +26,86 @@ body, html {
     z-index: 2;
     width: 90%;
     max-width: 400px;
-    padding: 20px;
+    padding: 32px;
     text-align: center;
-      line-height: 2em;
-  }
-  
-  .btnn button{
-      background-color: lawngreen;
-      border-radius: 20px;
-       font-family: 'Big Shoulders Stencil Text', cursive;
-      color: black;
-  padding-left: 15px;
-      padding-right: 15px;	
-      
-  }
-  
-  .btnn button:hover{
-      background-color: forestgreen;
-      color: white;
-      transition: 0.5s;
-   box-shadow: 5px 5px 5px 5px black;
-  }
-  
-  a {
-      color: lightskyblue;
-      text-decoration: none;
-  
-      
-  }
-  
-  a:hover{
-      color: mediumblue;
-  }
-  .login-error-text {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 2em;
+    color: white;
+    background-color: rgba(10, 18, 32, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Text boxes */
+.bg-text input:not([type="submit"]):not([type="hidden"]):not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bg-text input::placeholder {
+    color: #a9b7cc;
+}
+
+.bg-text input:focus {
+    border-color: #4fc3f7;
+    box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.3);
+}
+
+/* Login button */
+.bg-text button,
+.bg-text input[type="submit"] {
+    display: block;
+    width: 100%;
+    margin: 24px 0 12px;   /* 24px = space above the button */
+    padding: 12px;
+    font-family: 'Big Shoulders Stencil Text', cursive;
+    font-size: 19px;
+    font-weight: bold;
+    color: #06131f;
+    background: linear-gradient(90deg, #4fc3f7, #5ef2b5);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bg-text button:hover,
+.bg-text input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 195, 247, 0.4);
+}
+
+.bg-text button:focus-visible,
+.bg-text input[type="submit"]:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+a {
+    color: lightskyblue;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.login-error-text {
     color: #ff4d4d !important;
     font-size: 14px;
     margin-top: 8px;
